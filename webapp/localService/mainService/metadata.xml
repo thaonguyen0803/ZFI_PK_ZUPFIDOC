@@ -1,0 +1,1702 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ODM',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.ODM.v1" Alias="SAP__ODM"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="cds_zfi_ui_zup_fidoc" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="I_BusinessUserBasicType" sap:label="Business User Basic" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="BusinessPartner"/>
+                </Key>
+                <Property Name="BusinessPartner" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:text="PersonFullName" sap:label="Business Partner" sap:quickinfo="Business Partner Number"/>
+                <Property Name="BusinessPartnerUUID" Type="Edm.Guid" sap:label="BP GUID" sap:quickinfo="Business Partner GUID"/>
+                <Property Name="LastName" Type="Edm.String" MaxLength="40" sap:label="Last Name" sap:quickinfo="Last Name of Business Partner (Person)"/>
+                <Property Name="FirstName" Type="Edm.String" MaxLength="40" sap:label="First Name" sap:quickinfo="First Name of Business Partner (Person)"/>
+                <Property Name="PersonFullName" Type="Edm.String" MaxLength="80" sap:label="Description" sap:quickinfo="User Description"/>
+                <Property Name="FormOfAddress" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Title Key" sap:quickinfo="Form-of-Address Key"/>
+                <Property Name="AcademicTitle" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Academic Title 1" sap:quickinfo="Academic Title: Key"/>
+                <Property Name="AcademicSecondTitle" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="2nd academic title" sap:quickinfo="Second academic title (key)"/>
+                <Property Name="CorrespondenceLanguage" Type="Edm.String" MaxLength="2" sap:label="Correspondence Lang." sap:quickinfo="Business Partner: Correspondence Language"/>
+                <Property Name="MiddleName" Type="Edm.String" MaxLength="40" sap:label="Middle Name" sap:quickinfo="Middle Name or Second Forename of a Person"/>
+                <Property Name="AdditionalLastName" Type="Edm.String" MaxLength="40" sap:label="Other Last Name" sap:quickinfo="Other Last Name of a Person"/>
+                <Property Name="BirthName" Type="Edm.String" MaxLength="40" sap:label="Name at Birth" sap:quickinfo="Name at birth of business partner"/>
+                <Property Name="NickName" Type="Edm.String" MaxLength="40" sap:label="Known As" sap:quickinfo="Nickname of Business Partner (Person)"/>
+                <Property Name="Initials" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Initials" sap:quickinfo="&quot;Middle Initial&quot; or personal initials"/>
+                <Property Name="LastNamePrefix" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Prefix Key" sap:quickinfo="Name Prefix (Key)"/>
+                <Property Name="LastNameSecondPrefix" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="2nd prefix" sap:quickinfo="2nd name prefix (key)"/>
+                <Property Name="NameSupplement" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Name Supplement" sap:quickinfo="Name supplement, e.g. noble title (key)"/>
+                <Property Name="UserID" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:text="PersonFullName" sap:label="User ID"/>
+                <Property Name="IsMarkedForArchiving" Type="Edm.Boolean" sap:label="Archiving Flag" sap:quickinfo="Central Archiving Flag"/>
+                <Property Name="BusinessPartnerIsBlocked" Type="Edm.Boolean" sap:label="Central Block" sap:quickinfo="Central Block for Business Partner"/>
+                <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Created By" sap:quickinfo="User who created the object"/>
+                <Property Name="CreationDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Created On" sap:quickinfo="Date on which the object was created"/>
+                <Property Name="CreationTime" Type="Edm.Time" Precision="0" sap:label="Created at" sap:quickinfo="Time at which the object was created"/>
+                <Property Name="LastChangedByUser" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Changed by" sap:quickinfo="Last user to change object"/>
+                <Property Name="LastChangeDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Changed on" sap:quickinfo="Date when object was last changed"/>
+                <Property Name="LastChangeTime" Type="Edm.Time" Precision="0" sap:label="Changed at" sap:quickinfo="Time at which object was last changed"/>
+                <Property Name="IsBusinessPurposeCompleted" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Purpose Completed" sap:quickinfo="Business Purpose Completed Flag"/>
+                <Property Name="AuthorizationGroup" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Authorization Group"/>
+            </EntityType>
+            <EntityType Name="UploadHistoryType" sap:label="Display log FI" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="filename"/>
+                    <PropertyRef Name="pst_user"/>
+                    <PropertyRef Name="pst_date"/>
+                </Key>
+                <Property Name="filename" Type="Edm.String" Nullable="false" MaxLength="255" sap:label="File Name" sap:quickinfo="File name"/>
+                <Property Name="pst_user" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Posted By" sap:quickinfo="Posted by" sap:value-list="standard"/>
+                <Property Name="pst_date" Type="Edm.DateTime" Nullable="false" Precision="0" sap:display-format="Date" sap:filter-restriction="interval" sap:label="Posting Date" sap:quickinfo="Posting date"/>
+                <Property Name="UserDescription" Type="Edm.String" MaxLength="80" sap:label="Description" sap:quickinfo="User Description"/>
+                <NavigationProperty Name="to_Item" Relationship="cds_zfi_ui_zup_fidoc.assoc_07A235194F7A219D37B26BD309804A76" FromRole="FromRole_assoc_07A235194F7A219D37B26BD309804A76" ToRole="ToRole_assoc_07A235194F7A219D37B26BD309804A76"/>
+            </EntityType>
+            <EntityType Name="UploadHistoryItemType" sap:label="Display log Item" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="filename"/>
+                    <PropertyRef Name="pst_user"/>
+                    <PropertyRef Name="pst_date"/>
+                    <PropertyRef Name="id_doc"/>
+                    <PropertyRef Name="id_line"/>
+                </Key>
+                <Property Name="filename" Type="Edm.String" Nullable="false" MaxLength="255" sap:label="File Name" sap:quickinfo="File name"/>
+                <Property Name="pst_user" Type="Edm.String" Nullable="false" MaxLength="12" sap:display-format="UpperCase" sap:label="User Name"/>
+                <Property Name="pst_date" Type="Edm.DateTime" Nullable="false" Precision="0" sap:display-format="Date" sap:label="Posting Date"/>
+                <Property Name="id_doc" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="ID Doc"/>
+                <Property Name="id_line" Type="Edm.String" Nullable="false" MaxLength="6" sap:display-format="NonNegative" sap:label="ID Line" sap:quickinfo="ID line"/>
+                <Property Name="companycode" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Company Code"/>
+                <Property Name="accountingdocument" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Accounting Document" sap:quickinfo="Document Number of an Accounting Document"/>
+                <Property Name="fiscalyear" Type="Edm.String" MaxLength="4" sap:display-format="NonNegative" sap:label="Fiscal Year"/>
+                <Property Name="documentdate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Document Date"/>
+                <Property Name="postingdate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Posting Date"/>
+                <Property Name="documenttype" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Document Type"/>
+                <Property Name="currency" Type="Edm.String" MaxLength="5" sap:label="Currency Key" sap:semantics="currency-code"/>
+                <Property Name="companycodecurrency" Type="Edm.String" MaxLength="5" sap:label="Company Code Currency" sap:semantics="currency-code"/>
+                <Property Name="transactioncurrency" Type="Edm.String" MaxLength="5" sap:label="Transaction Currency" sap:semantics="currency-code"/>
+                <Property Name="exchangerate" Type="Edm.Decimal" Precision="13" Scale="5" sap:label="Exchange Rate" sap:quickinfo="Exchange rate"/>
+                <Property Name="headertext" Type="Edm.String" MaxLength="25" sap:label="Header Text" sap:quickinfo="Document Header Text"/>
+                <Property Name="referencedoc" Type="Edm.String" MaxLength="16" sap:display-format="UpperCase" sap:label="Reference Doc" sap:quickinfo="Reference Document Number"/>
+                <Property Name="headerref1" Type="Edm.String" MaxLength="20" sap:label="Header Reference key 1" sap:quickinfo="Reference Key 1 Internal for Document Header"/>
+                <Property Name="negativeposting" Type="Edm.String" MaxLength="1" sap:label="Negative Posting"/>
+                <Property Name="ispst" Type="Edm.String" MaxLength="1" sap:label="Is Posted" sap:quickinfo="Is posted"/>
+                <Property Name="upd_user" Type="Edm.String" MaxLength="12" sap:label="User Update" sap:quickinfo="Updated by"/>
+                <Property Name="upd_date" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Date Update" sap:quickinfo="Updated at"/>
+                <Property Name="postingkey" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Posting Key"/>
+                <Property Name="account" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Account" sap:quickinfo="General Ledger Account"/>
+                <Property Name="mainassetnumber" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Main Asset Number"/>
+                <Property Name="subassetnumber" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Sub Asset Number" sap:quickinfo="Asset Sub Number"/>
+                <Property Name="specialglaccount" Type="Edm.String" MaxLength="1" sap:label="Special GL Indicator"/>
+                <Property Name="assettransactiontype" Type="Edm.String" MaxLength="3" sap:label="Asset Transaction Type"/>
+                <Property Name="amountinlocalcurrency" Type="Edm.Decimal" Precision="23" Scale="3" sap:unit="companycodecurrency" sap:variable-scale="true" sap:label="Amount in local currency" sap:quickinfo="Amount in Transaction Currency"/>
+                <Property Name="amountindoumentcurrency" Type="Edm.Decimal" Precision="23" Scale="3" sap:unit="transactioncurrency" sap:variable-scale="true" sap:label="Amount in doument currency" sap:quickinfo="Amount in Transaction Currency"/>
+                <Property Name="taxbaseamount" Type="Edm.Decimal" Precision="23" Scale="3" sap:unit="companycodecurrency" sap:variable-scale="true" sap:label="Tax Base amount in Document Currency" sap:quickinfo="Amount in Transaction Currency"/>
+                <Property Name="assignment" Type="Edm.String" MaxLength="18" sap:label="Assignment" sap:quickinfo="Assignment Number"/>
+                <Property Name="businessarea" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Business Area"/>
+                <Property Name="costcenter" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Cost center" sap:quickinfo="Cost Center"/>
+                <Property Name="profitcenter" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Profit Center"/>
+                <Property Name="internalorder" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Order" sap:quickinfo="Order Number"/>
+                <Property Name="assetvaluedate" Type="Edm.String" MaxLength="8" sap:display-format="NonNegative" sap:label="Asset value date"/>
+                <Property Name="itemtext" Type="Edm.String" MaxLength="50" sap:label="Item Text"/>
+                <Property Name="overrideglaccount" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Override GL Account" sap:quickinfo="General Ledger Account"/>
+                <Property Name="taxcode" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Tax Code" sap:quickinfo="Company Code"/>
+                <Property Name="segment" Type="Edm.String" MaxLength="10" sap:label="Segment"/>
+                <Property Name="paymentterms" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Payment Term" sap:quickinfo="Key for Terms of Payment"/>
+                <Property Name="paymentblockreason" Type="Edm.String" MaxLength="1" sap:label="Payment Block Reason"/>
+                <Property Name="paymentmethod" Type="Edm.String" MaxLength="1" sap:label="Payment Method"/>
+                <Property Name="contractnumber" Type="Edm.String" MaxLength="13" sap:label="Contract Number"/>
+                <Property Name="contracttype" Type="Edm.String" MaxLength="1" sap:label="Contract Type"/>
+                <Property Name="housebank" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="House Bank" sap:quickinfo="Short Key for a House Bank"/>
+                <Property Name="bankaccountid" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="Bank Account ID" sap:quickinfo="ID for Account Details"/>
+                <Property Name="invoicerefnum" Type="Edm.String" MaxLength="10" sap:label="Invoice Ref. Number"/>
+                <Property Name="invoicefiscalyear" Type="Edm.String" MaxLength="4" sap:display-format="NonNegative" sap:label="Invoice Ref. Fiscal Year"/>
+                <Property Name="invoicereflineitem" Type="Edm.String" MaxLength="3" sap:display-format="NonNegative" sap:label="Invoice Ref. Line Item"/>
+                <Property Name="purchasingno" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Purchasing Doc. No." sap:quickinfo="Purchasing Document Number"/>
+                <Property Name="purchasingitem" Type="Edm.String" MaxLength="5" sap:display-format="NonNegative" sap:label="Purchasing Doc. Item" sap:quickinfo="Item Number of Purchasing Document"/>
+                <Property Name="baselinedate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Baseline date"/>
+                <Property Name="valuedate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Value Date"/>
+                <Property Name="saleorder" Type="Edm.String" MaxLength="10" sap:label="Sales Order Number"/>
+                <Property Name="saleorderitem" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative" sap:label="Sales Order Number Item"/>
+                <Property Name="cusgroup" Type="Edm.String" MaxLength="2" sap:label="Customer Group"/>
+                <Property Name="division" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Division"/>
+                <Property Name="distributionchannel" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Distribution Channel"/>
+                <Property Name="salesoffice" Type="Edm.String" MaxLength="4" sap:label="Sales Office"/>
+                <Property Name="salesemployee" Type="Edm.String" MaxLength="8" sap:display-format="NonNegative" sap:label="Sales Employee"/>
+                <Property Name="salesgroup" Type="Edm.String" MaxLength="4" sap:label="Sales Group"/>
+                <Property Name="materialgroup" Type="Edm.String" MaxLength="9" sap:display-format="UpperCase" sap:label="Material Group"/>
+                <Property Name="dongsanpham" Type="Edm.String" MaxLength="4" sap:label="Dòng sản phẩm"/>
+                <Property Name="loaihinhsanpham" Type="Edm.String" MaxLength="4" sap:label="Loại hình sản xuất"/>
+                <Property Name="product" Type="Edm.String" MaxLength="18" sap:display-format="UpperCase" sap:label="Material" sap:quickinfo="Material Number"/>
+                <Property Name="materialgrouplevel1" Type="Edm.String" MaxLength="4" sap:label="Materail Group Level 1"/>
+                <Property Name="materialgrouplevel2" Type="Edm.String" MaxLength="4" sap:label="Materail Group Level 2"/>
+                <Property Name="payer" Type="Edm.String" MaxLength="4" sap:label="Sales Group"/>
+                <Property Name="ref1" Type="Edm.String" MaxLength="20" sap:label="Payer"/>
+                <Property Name="ref2" Type="Edm.String" MaxLength="20" sap:label="Ref2"/>
+                <Property Name="ref3" Type="Edm.String" MaxLength="20" sap:label="Ref3"/>
+                <Property Name="namecus1" Type="Edm.String" MaxLength="40" sap:label="Name 1 (Individualpayee)"/>
+                <Property Name="namecus2" Type="Edm.String" MaxLength="40" sap:label="Name 2 (Individualpayee)"/>
+                <Property Name="namecus3" Type="Edm.String" MaxLength="40" sap:label="Name 3 (Individualpayee)"/>
+                <Property Name="namecus4" Type="Edm.String" MaxLength="40" sap:label="Name 4 (Individualpayee)"/>
+                <Property Name="citycus" Type="Edm.String" MaxLength="40" sap:label="City (Individualpayee)"/>
+                <Property Name="countrycus" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Country (Individualpayee)" sap:quickinfo="Country/Region Key"/>
+                <Property Name="mstcus" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="VAT Reg. No. (Individualpayee)" sap:quickinfo="VAT Registration Number"/>
+                <Property Name="unit" Type="Edm.String" MaxLength="2" sap:semantics="unit-of-measure"/>
+                <Property Name="name1" Type="Edm.String" MaxLength="40" sap:label="Name 1 (Mã vãng lai)"/>
+                <Property Name="name2" Type="Edm.String" MaxLength="40" sap:label="Name 2 (Mã vãng lai)"/>
+                <Property Name="name3" Type="Edm.String" MaxLength="40" sap:label="Name 3 (Mã vãng lai)"/>
+                <Property Name="name4" Type="Edm.String" MaxLength="40" sap:label="Name 4 (Mã vãng lai)"/>
+                <Property Name="city" Type="Edm.String" MaxLength="40" sap:label="City (Mã vãng lai)"/>
+                <Property Name="country" Type="Edm.String" MaxLength="3" sap:label="Country (Mã vãng lai)"/>
+                <Property Name="vatregno" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="VAT Reg. No. (Mã vãng lai)" sap:quickinfo="VAT Registration Number"/>
+                <Property Name="quantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:unit="unit" sap:label="Quantity"/>
+                <Property Name="customer" Type="Edm.String" MaxLength="10" sap:label="Customer"/>
+                <Property Name="supplier" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Supplier" sap:quickinfo="Account Number of Supplier"/>
+                <Property Name="alternativepayee" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Alternativepayee" sap:quickinfo="Account Number of Supplier"/>
+                <Property Name="localtaxbaseamount" Type="Edm.Decimal" Precision="23" Scale="3" sap:unit="companycodecurrency" sap:variable-scale="true" sap:label="Tax Base amount in Local Currency" sap:quickinfo="Amount in Transaction Currency"/>
+                <Property Name="mst" Type="Edm.String" MaxLength="20"/>
+                <Property Name="hotennc1" Type="Edm.String" MaxLength="40"/>
+                <Property Name="hotennc2" Type="Edm.String" MaxLength="40"/>
+                <Property Name="tennccxuathd" Type="Edm.String" MaxLength="80"/>
+                <Property Name="mstnccxuathd" Type="Edm.String" MaxLength="80"/>
+                <NavigationProperty Name="to_HEADER" Relationship="cds_zfi_ui_zup_fidoc.assoc_07A235194F7A219D37B26BD309804A76" FromRole="ToRole_assoc_07A235194F7A219D37B26BD309804A76" ToRole="FromRole_assoc_07A235194F7A219D37B26BD309804A76"/>
+            </EntityType>
+            <EntityType Name="DocumentUploadType" sap:label="Upload FI Doc (Header)" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="filename"/>
+                    <PropertyRef Name="id_doc"/>
+                </Key>
+                <Property Name="Delete_mc" Type="Edm.Boolean" sap:label="Dyn. Method Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Update_mc" Type="Edm.Boolean" sap:label="Dyn. Method Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="to_Item_oc" Type="Edm.Boolean" sap:label="Dynamic CbA-Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="filename" Type="Edm.String" Nullable="false" MaxLength="255" sap:label="File Name" sap:quickinfo="File name"/>
+                <Property Name="id_doc" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="ID Doc"/>
+                <Property Name="companycode" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Company Code"/>
+                <Property Name="accountingdocument" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Document Number" sap:quickinfo="Document Number of an Accounting Document"/>
+                <Property Name="fiscalyear" Type="Edm.String" MaxLength="4" sap:display-format="NonNegative" sap:label="Fiscal Year"/>
+                <Property Name="documentdate" Type="Edm.String" MaxLength="8" sap:display-format="NonNegative"/>
+                <Property Name="postingdate" Type="Edm.String" MaxLength="8" sap:display-format="NonNegative"/>
+                <Property Name="documenttype" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Document Type"/>
+                <Property Name="currency" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="Currency" sap:quickinfo="Currency Key" sap:semantics="currency-code"/>
+                <Property Name="exchangerate" Type="Edm.Decimal" Precision="13" Scale="5" sap:label="Exchange Rate" sap:quickinfo="Exchange rate"/>
+                <Property Name="headertext" Type="Edm.String" MaxLength="25" sap:label="Document Header Text"/>
+                <Property Name="referencedoc" Type="Edm.String" MaxLength="16" sap:display-format="UpperCase" sap:label="Reference" sap:quickinfo="Reference Document Number"/>
+                <Property Name="headerref1" Type="Edm.String" MaxLength="20" sap:label="Ref.key (header) 1" sap:quickinfo="Reference Key 1 Internal for Document Header"/>
+                <Property Name="ispst" Type="Edm.String" MaxLength="1" sap:label="Is Posted" sap:quickinfo="Is posted"/>
+                <Property Name="pst_user" Type="Edm.String" MaxLength="12" sap:label="Posted By" sap:quickinfo="Posted by"/>
+                <Property Name="pst_date" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Posting Date" sap:quickinfo="Posting date"/>
+                <Property Name="upd_user" Type="Edm.String" MaxLength="12" sap:label="Updated by"/>
+                <Property Name="upd_date" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Updated at"/>
+                <NavigationProperty Name="to_Item" Relationship="cds_zfi_ui_zup_fidoc.assoc_0FAEB3FDCA5016F9487FBB841E99E820" FromRole="FromRole_assoc_0FAEB3FDCA5016F9487FBB841E99E820" ToRole="ToRole_assoc_0FAEB3FDCA5016F9487FBB841E99E820"/>
+            </EntityType>
+            <EntityType Name="DocumentUploadItemType" sap:label="Upload FI Doc (Item)" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="filename"/>
+                    <PropertyRef Name="id_doc"/>
+                    <PropertyRef Name="id_line"/>
+                </Key>
+                <Property Name="Delete_mc" Type="Edm.Boolean" sap:label="Dyn. Method Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Update_mc" Type="Edm.Boolean" sap:label="Dyn. Method Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="filename" Type="Edm.String" Nullable="false" MaxLength="255" sap:label="File Name" sap:quickinfo="File name" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="id_doc" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="ID Doc" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="id_line" Type="Edm.String" Nullable="false" MaxLength="6" sap:display-format="NonNegative" sap:label="ID Line" sap:quickinfo="ID line"/>
+                <Property Name="accountingdocumentitem" Type="Edm.String" MaxLength="3" sap:display-format="NonNegative" sap:label="Item" sap:quickinfo="Number of Line Item Within Accounting Document"/>
+                <Property Name="postingkey" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Posting Key"/>
+                <Property Name="account" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="G/L Account" sap:quickinfo="General Ledger Account"/>
+                <Property Name="mainassetnumber" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Main Asset Number"/>
+                <Property Name="subassetnumber" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Asset Subnumber" sap:quickinfo="Asset Sub Number"/>
+                <Property Name="specialglaccount" Type="Edm.String" MaxLength="1"/>
+                <Property Name="assettransactiontype" Type="Edm.String" MaxLength="3"/>
+                <Property Name="companycodecurrency" Type="Edm.String" MaxLength="5" sap:semantics="currency-code"/>
+                <Property Name="amountinlocalcurrency" Type="Edm.Decimal" Precision="23" Scale="3" sap:unit="companycodecurrency" sap:variable-scale="true" sap:label="Amnt in Trans. Crcy" sap:quickinfo="Amount in Transaction Currency"/>
+                <Property Name="transactioncurrency" Type="Edm.String" MaxLength="5" sap:semantics="currency-code"/>
+                <Property Name="amountindoumentcurrency" Type="Edm.Decimal" Precision="23" Scale="3" sap:unit="transactioncurrency" sap:variable-scale="true" sap:label="Amnt in Trans. Crcy" sap:quickinfo="Amount in Transaction Currency"/>
+                <Property Name="taxbaseamount" Type="Edm.Decimal" Precision="23" Scale="3" sap:unit="transactioncurrency" sap:variable-scale="true" sap:label="Amnt in Trans. Crcy" sap:quickinfo="Amount in Transaction Currency"/>
+                <Property Name="assignment" Type="Edm.String" MaxLength="18" sap:label="Assignment" sap:quickinfo="Assignment Number"/>
+                <Property Name="businessarea" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Business Area"/>
+                <Property Name="costcenter" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Cost Center"/>
+                <Property Name="profitcenter" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Profit Center"/>
+                <Property Name="internalorder" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Order" sap:quickinfo="Order Number"/>
+                <Property Name="assetvaluedate" Type="Edm.String" MaxLength="8" sap:display-format="NonNegative"/>
+                <Property Name="itemtext" Type="Edm.String" MaxLength="50" sap:label="Text" sap:quickinfo="Item Text"/>
+                <Property Name="overrideglaccount" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="G/L Account" sap:quickinfo="General Ledger Account"/>
+                <Property Name="taxcode" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Company Code"/>
+                <Property Name="segment" Type="Edm.String" MaxLength="10"/>
+                <Property Name="paymentterms" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Terms of Payment" sap:quickinfo="Key for Terms of Payment"/>
+                <Property Name="paymentblockreason" Type="Edm.String" MaxLength="1"/>
+                <Property Name="paymentmethod" Type="Edm.String" MaxLength="1"/>
+                <Property Name="contractnumber" Type="Edm.String" MaxLength="13"/>
+                <Property Name="contracttype" Type="Edm.String" MaxLength="1"/>
+                <Property Name="housebank" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="House Bank" sap:quickinfo="Short Key for a House Bank"/>
+                <Property Name="bankaccountid" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="Account ID" sap:quickinfo="ID for Account Details"/>
+                <Property Name="invoicerefnum" Type="Edm.String" MaxLength="10"/>
+                <Property Name="invoicefiscalyear" Type="Edm.String" MaxLength="4" sap:display-format="NonNegative"/>
+                <Property Name="invoicereflineitem" Type="Edm.String" MaxLength="3" sap:display-format="NonNegative"/>
+                <Property Name="purchasingno" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Purchasing Document" sap:quickinfo="Purchasing Document Number"/>
+                <Property Name="purchasingitem" Type="Edm.String" MaxLength="5" sap:display-format="NonNegative" sap:label="Item" sap:quickinfo="Item Number of Purchasing Document"/>
+                <Property Name="baselinedate" Type="Edm.String" MaxLength="8" sap:display-format="NonNegative"/>
+                <Property Name="valuedate" Type="Edm.String" MaxLength="8" sap:display-format="NonNegative"/>
+                <Property Name="saleorder" Type="Edm.String" MaxLength="10"/>
+                <Property Name="saleorderitem" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative"/>
+                <Property Name="ref1" Type="Edm.String" MaxLength="20"/>
+                <Property Name="ref3" Type="Edm.String" MaxLength="20"/>
+                <Property Name="longtext" Type="Edm.String" MaxLength="100"/>
+                <Property Name="material" Type="Edm.String" MaxLength="18" sap:display-format="UpperCase" sap:label="Material" sap:quickinfo="Material Number"/>
+                <Property Name="unit" Type="Edm.String" MaxLength="2" sap:semantics="unit-of-measure"/>
+                <Property Name="name1" Type="Edm.String" MaxLength="40"/>
+                <Property Name="name2" Type="Edm.String" MaxLength="40"/>
+                <Property Name="city" Type="Edm.String" MaxLength="40"/>
+                <Property Name="country" Type="Edm.String" MaxLength="3"/>
+                <Property Name="vatregno" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="VAT Registration No." sap:quickinfo="VAT Registration Number"/>
+                <Property Name="quantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:unit="unit" sap:label="Quantity"/>
+                <Property Name="customer" Type="Edm.String" MaxLength="10"/>
+                <Property Name="supplier" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Supplier" sap:quickinfo="Account Number of Supplier"/>
+                <Property Name="alternativepayee" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Supplier" sap:quickinfo="Account Number of Supplier"/>
+                <Property Name="mst" Type="Edm.String" MaxLength="20"/>
+                <Property Name="hotennc1" Type="Edm.String" MaxLength="40"/>
+                <Property Name="hotennc2" Type="Edm.String" MaxLength="40"/>
+                <Property Name="cusgroup" Type="Edm.String" MaxLength="2"/>
+                <Property Name="division" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Division"/>
+                <Property Name="distributionchannel" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Distribution Channel"/>
+                <Property Name="salesoffice" Type="Edm.String" MaxLength="4"/>
+                <Property Name="salesemployee" Type="Edm.String" MaxLength="8" sap:display-format="NonNegative"/>
+                <Property Name="salesgroup" Type="Edm.String" MaxLength="4"/>
+                <Property Name="materialgroup" Type="Edm.String" MaxLength="9" sap:display-format="UpperCase" sap:label="Material Group"/>
+                <Property Name="dongsanpham" Type="Edm.String" MaxLength="4"/>
+                <Property Name="loaihinhsanpham" Type="Edm.String" MaxLength="4"/>
+                <Property Name="product" Type="Edm.String" MaxLength="18" sap:display-format="UpperCase" sap:label="Material" sap:quickinfo="Material Number"/>
+                <Property Name="materialgrouplevel1" Type="Edm.String" MaxLength="4"/>
+                <Property Name="materialgrouplevel2" Type="Edm.String" MaxLength="4"/>
+                <Property Name="payer" Type="Edm.String" MaxLength="4"/>
+                <NavigationProperty Name="to_header" Relationship="cds_zfi_ui_zup_fidoc.assoc_0FAEB3FDCA5016F9487FBB841E99E820" FromRole="ToRole_assoc_0FAEB3FDCA5016F9487FBB841E99E820" ToRole="FromRole_assoc_0FAEB3FDCA5016F9487FBB841E99E820"/>
+            </EntityType>
+            <EntityType Name="SAP__Currency" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="CurrencyCode"/>
+                </Key>
+                <Property Name="CurrencyCode" Type="Edm.String" Nullable="false" MaxLength="5" sap:label="Currency" sap:semantics="currency-code"/>
+                <Property Name="ISOCode" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="ISO Code"/>
+                <Property Name="Text" Type="Edm.String" Nullable="false" MaxLength="15" sap:label="Short Text"/>
+                <Property Name="DecimalPlaces" Type="Edm.Byte" Nullable="false" sap:label="Decimals"/>
+            </EntityType>
+            <EntityType Name="SAP__UnitOfMeasure" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="UnitCode"/>
+                </Key>
+                <Property Name="UnitCode" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Internal UoM" sap:semantics="unit-of-measure"/>
+                <Property Name="ISOCode" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="ISO Code"/>
+                <Property Name="ExternalCode" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Commercial"/>
+                <Property Name="Text" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Meas. Unit Text"/>
+                <Property Name="DecimalPlaces" Type="Edm.Int16" sap:label="Decimal Places"/>
+            </EntityType>
+            <EntityType Name="SAP__DocumentDescription" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID"/>
+                <Property Name="CreatedBy" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="CreatedAt" Type="Edm.DateTime" Nullable="false" Precision="0" sap:label="Time Stamp"/>
+                <Property Name="FileName" Type="Edm.String" Nullable="false" MaxLength="256"/>
+                <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="256"/>
+                <NavigationProperty Name="Format" Relationship="cds_zfi_ui_zup_fidoc.to_format" FromRole="FromRole_to_format" ToRole="ToRole_to_format"/>
+                <NavigationProperty Name="FileShare" Relationship="cds_zfi_ui_zup_fidoc.to_fileshare" FromRole="FromRole_to_fileshare" ToRole="ToRole_to_fileshare"/>
+                <NavigationProperty Name="TableColumns" Relationship="cds_zfi_ui_zup_fidoc.to_tablecolumns" FromRole="FromRole_to_tablecolumns" ToRole="ToRole_to_tablecolumns"/>
+                <NavigationProperty Name="CoverPage" Relationship="cds_zfi_ui_zup_fidoc.to_coverpage" FromRole="FromRole_to_coverpage" ToRole="ToRole_to_coverpage"/>
+                <NavigationProperty Name="Signature" Relationship="cds_zfi_ui_zup_fidoc.to_signature" FromRole="FromRole_to_signature" ToRole="ToRole_to_signature"/>
+                <NavigationProperty Name="PDFStandard" Relationship="cds_zfi_ui_zup_fidoc.to_pdfstandard" FromRole="FromRole_to_pdfstandard" ToRole="ToRole_to_pdfstandard"/>
+                <NavigationProperty Name="Hierarchy" Relationship="cds_zfi_ui_zup_fidoc.to_Hierarchy" FromRole="FromRole_to_Hierarchy" ToRole="ToRole_to_Hierarchy"/>
+                <NavigationProperty Name="Header" Relationship="cds_zfi_ui_zup_fidoc.to_header" FromRole="FromRole_to_header" ToRole="ToRole_to_header"/>
+                <NavigationProperty Name="Footer" Relationship="cds_zfi_ui_zup_fidoc.to_Footer" FromRole="FromRole_to_Footer" ToRole="ToRole_to_Footer"/>
+            </EntityType>
+            <EntityType Name="SAP__FileShare" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Repository" Type="Edm.String" Nullable="false" MaxLength="100" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Folder" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__Format" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="FitToPage" Type="cds_zfi_ui_zup_fidoc.SAP__FitToPage" Nullable="false"/>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FontSize" Type="Edm.Int32" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Orientation" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PaperSize" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BorderSize" Type="Edm.Int32" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MarginSize" Type="Edm.Int32" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FontName" Type="Edm.String" Nullable="false" MaxLength="255" sap:label="Font Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Padding" Type="Edm.Int32" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TextDirectionLayout" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__PDFStandard" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UsePDFAConformance" Type="Edm.Boolean" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DoEnableAccessibility" Type="Edm.Boolean" Nullable="false" sap:label="Indicator" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__TableColumns" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                    <PropertyRef Name="Name"/>
+                    <PropertyRef Name="Header"/>
+                </Key>
+                <Property Name="Format" Type="cds_zfi_ui_zup_fidoc.SAP__TableColumnFormat" Nullable="false"/>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Header" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HorizontalAlignment" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__CoverPage" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Title"/>
+                    <PropertyRef Name="Id"/>
+                    <PropertyRef Name="Name"/>
+                </Key>
+                <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Value" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__Signature" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DoSign" Type="Edm.Boolean" Nullable="false" sap:label="Indicator" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Reason" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__Hierarchy" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DistanceFromRootElement" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DrillStateElement" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__PDFHeader" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Right" Type="cds_zfi_ui_zup_fidoc.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Left" Type="cds_zfi_ui_zup_fidoc.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Center" Type="cds_zfi_ui_zup_fidoc.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__PDFFooter" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Right" Type="cds_zfi_ui_zup_fidoc.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Left" Type="cds_zfi_ui_zup_fidoc.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Center" Type="cds_zfi_ui_zup_fidoc.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__ValueHelp" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="VALUEHELP"/>
+                </Key>
+                <Property Name="VALUEHELP" Type="Edm.String" Nullable="false"/>
+                <Property Name="FIELD_VALUE" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="DESCRIPTION" Type="Edm.String"/>
+            </EntityType>
+            <ComplexType Name="SAP__FitToPage">
+                <Property Name="ErrorRecoveryBehavior" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="Error behavior" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IsEnabled" Type="Edm.Boolean" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MinimumFontSize" Type="Edm.Int32" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <ComplexType Name="SAP__TableColumnFormat">
+                <Property Name="DisplayFormat" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IANATimezone" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IANATimezoneProperty" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <ComplexType Name="SAP__HeaderFooterField">
+                <Property Name="Type" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <Association Name="assoc_0FAEB3FDCA5016F9487FBB841E99E820" sap:content-version="1">
+                <End Type="cds_zfi_ui_zup_fidoc.DocumentUploadType" Multiplicity="1" Role="FromRole_assoc_0FAEB3FDCA5016F9487FBB841E99E820">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Type="cds_zfi_ui_zup_fidoc.DocumentUploadItemType" Multiplicity="*" Role="ToRole_assoc_0FAEB3FDCA5016F9487FBB841E99E820"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_assoc_0FAEB3FDCA5016F9487FBB841E99E820">
+                        <PropertyRef Name="id_doc"/>
+                        <PropertyRef Name="filename"/>
+                    </Principal>
+                    <Dependent Role="ToRole_assoc_0FAEB3FDCA5016F9487FBB841E99E820">
+                        <PropertyRef Name="id_doc"/>
+                        <PropertyRef Name="filename"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_07A235194F7A219D37B26BD309804A76" sap:content-version="1">
+                <End Type="cds_zfi_ui_zup_fidoc.UploadHistoryType" Multiplicity="1" Role="FromRole_assoc_07A235194F7A219D37B26BD309804A76">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Type="cds_zfi_ui_zup_fidoc.UploadHistoryItemType" Multiplicity="*" Role="ToRole_assoc_07A235194F7A219D37B26BD309804A76"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_assoc_07A235194F7A219D37B26BD309804A76">
+                        <PropertyRef Name="pst_date"/>
+                        <PropertyRef Name="pst_user"/>
+                        <PropertyRef Name="filename"/>
+                    </Principal>
+                    <Dependent Role="ToRole_assoc_07A235194F7A219D37B26BD309804A76">
+                        <PropertyRef Name="pst_date"/>
+                        <PropertyRef Name="pst_user"/>
+                        <PropertyRef Name="filename"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_format" sap:content-version="1">
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_format"/>
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__Format" Multiplicity="1" Role="ToRole_to_format"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_format">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_format">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_fileshare" sap:content-version="1">
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_fileshare"/>
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__FileShare" Multiplicity="1" Role="ToRole_to_fileshare"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_fileshare">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_fileshare">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_tablecolumns" sap:content-version="1">
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_tablecolumns"/>
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__TableColumns" Multiplicity="*" Role="ToRole_to_tablecolumns"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_tablecolumns">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_tablecolumns">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_coverpage" sap:content-version="1">
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_coverpage"/>
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__CoverPage" Multiplicity="*" Role="ToRole_to_coverpage"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_coverpage">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_coverpage">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_signature" sap:content-version="1">
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_signature"/>
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__Signature" Multiplicity="1" Role="ToRole_to_signature"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_signature">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_signature">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_pdfstandard" sap:content-version="1">
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_pdfstandard"/>
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__PDFStandard" Multiplicity="1" Role="ToRole_to_pdfstandard"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_pdfstandard">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_pdfstandard">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_Hierarchy" sap:content-version="1">
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_Hierarchy"/>
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__Hierarchy" Multiplicity="1" Role="ToRole_to_Hierarchy"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_Hierarchy">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_Hierarchy">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_header" sap:content-version="1">
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_header"/>
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__PDFHeader" Multiplicity="1" Role="ToRole_to_header"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_header">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_header">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_Footer" sap:content-version="1">
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_Footer"/>
+                <End Type="cds_zfi_ui_zup_fidoc.SAP__PDFFooter" Multiplicity="1" Role="ToRole_to_Footer"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_Footer">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_Footer">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="cds_zfi_ui_zup_fidoc_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx pdf">
+                <EntitySet Name="I_BusinessUserBasic" EntityType="cds_zfi_ui_zup_fidoc.I_BusinessUserBasicType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="UploadHistory" EntityType="cds_zfi_ui_zup_fidoc.UploadHistoryType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="UploadHistoryItem" EntityType="cds_zfi_ui_zup_fidoc.UploadHistoryItemType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="DocumentUpload" EntityType="cds_zfi_ui_zup_fidoc.DocumentUploadType" sap:content-version="1" sap:deletable-path="Delete_mc" sap:updatable-path="Update_mc"/>
+                <EntitySet Name="DocumentUploadItem" EntityType="cds_zfi_ui_zup_fidoc.DocumentUploadItemType" sap:content-version="1" sap:deletable-path="Delete_mc" sap:updatable-path="Update_mc"/>
+                <EntitySet Name="SAP__FormatSet" EntityType="cds_zfi_ui_zup_fidoc.SAP__Format" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__PDFStandardSet" EntityType="cds_zfi_ui_zup_fidoc.SAP__PDFStandard" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__TableColumnsSet" EntityType="cds_zfi_ui_zup_fidoc.SAP__TableColumns" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__CoverPageSet" EntityType="cds_zfi_ui_zup_fidoc.SAP__CoverPage" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__SignatureSet" EntityType="cds_zfi_ui_zup_fidoc.SAP__Signature" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__HierarchySet" EntityType="cds_zfi_ui_zup_fidoc.SAP__Hierarchy" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__PDFHeaderSet" EntityType="cds_zfi_ui_zup_fidoc.SAP__PDFHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__PDFFooterSet" EntityType="cds_zfi_ui_zup_fidoc.SAP__PDFFooter" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__ValueHelpSet" EntityType="cds_zfi_ui_zup_fidoc.SAP__ValueHelp" sap:content-version="1"/>
+                <EntitySet Name="SAP__Currencies" EntityType="cds_zfi_ui_zup_fidoc.SAP__Currency" sap:content-version="1"/>
+                <EntitySet Name="SAP__UnitsOfMeasure" EntityType="cds_zfi_ui_zup_fidoc.SAP__UnitOfMeasure" sap:content-version="1"/>
+                <EntitySet Name="SAP__MyDocumentDescriptions" EntityType="cds_zfi_ui_zup_fidoc.SAP__DocumentDescription" sap:content-version="1"/>
+                <EntitySet Name="SAP__FileShareSet" EntityType="cds_zfi_ui_zup_fidoc.SAP__FileShare" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <AssociationSet Name="assoc_07A235194F7A219D37B26BD309804A76" Association="cds_zfi_ui_zup_fidoc.assoc_07A235194F7A219D37B26BD309804A76" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="UploadHistory" Role="FromRole_assoc_07A235194F7A219D37B26BD309804A76"/>
+                    <End EntitySet="UploadHistoryItem" Role="ToRole_assoc_07A235194F7A219D37B26BD309804A76"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_0FAEB3FDCA5016F9487FBB841E99E820" Association="cds_zfi_ui_zup_fidoc.assoc_0FAEB3FDCA5016F9487FBB841E99E820" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="DocumentUpload" Role="FromRole_assoc_0FAEB3FDCA5016F9487FBB841E99E820"/>
+                    <End EntitySet="DocumentUploadItem" Role="ToRole_assoc_0FAEB3FDCA5016F9487FBB841E99E820"/>
+                </AssociationSet>
+                <AssociationSet Name="to_HierarchySet" Association="cds_zfi_ui_zup_fidoc.to_Hierarchy" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_Hierarchy"/>
+                    <End EntitySet="SAP__HierarchySet" Role="ToRole_to_Hierarchy"/>
+                </AssociationSet>
+                <AssociationSet Name="to_tablecolumnsSet" Association="cds_zfi_ui_zup_fidoc.to_tablecolumns" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_tablecolumns"/>
+                    <End EntitySet="SAP__TableColumnsSet" Role="ToRole_to_tablecolumns"/>
+                </AssociationSet>
+                <AssociationSet Name="to_headerSet" Association="cds_zfi_ui_zup_fidoc.to_header" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_header"/>
+                    <End EntitySet="SAP__PDFHeaderSet" Role="ToRole_to_header"/>
+                </AssociationSet>
+                <AssociationSet Name="to_FooterSet" Association="cds_zfi_ui_zup_fidoc.to_Footer" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_Footer"/>
+                    <End EntitySet="SAP__PDFFooterSet" Role="ToRole_to_Footer"/>
+                </AssociationSet>
+                <AssociationSet Name="to_formatSet" Association="cds_zfi_ui_zup_fidoc.to_format" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_format"/>
+                    <End EntitySet="SAP__FormatSet" Role="ToRole_to_format"/>
+                </AssociationSet>
+                <AssociationSet Name="to_fileshareSet" Association="cds_zfi_ui_zup_fidoc.to_fileshare" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_fileshare"/>
+                    <End EntitySet="SAP__FileShareSet" Role="ToRole_to_fileshare"/>
+                </AssociationSet>
+                <AssociationSet Name="to_pdfstandardSet" Association="cds_zfi_ui_zup_fidoc.to_pdfstandard" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_pdfstandard"/>
+                    <End EntitySet="SAP__PDFStandardSet" Role="ToRole_to_pdfstandard"/>
+                </AssociationSet>
+                <AssociationSet Name="to_signatureSet" Association="cds_zfi_ui_zup_fidoc.to_signature" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_signature"/>
+                    <End EntitySet="SAP__SignatureSet" Role="ToRole_to_signature"/>
+                </AssociationSet>
+                <AssociationSet Name="to_coverpageSet" Association="cds_zfi_ui_zup_fidoc.to_coverpage" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_coverpage"/>
+                    <End EntitySet="SAP__CoverPageSet" Role="ToRole_to_coverpage"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryType/pst_user" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Posted By"/>
+                        <PropertyValue Property="CollectionPath" String="I_BusinessUserBasic"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="pst_user"/>
+                                    <PropertyValue Property="ValueListProperty" String="UserID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="BusinessPartner"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="BusinessPartnerUUID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="LastName"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="FirstName"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="PersonFullName"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="FormOfAddress"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="AcademicTitle"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="AcademicSecondTitle"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="CorrespondenceLanguage"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="MiddleName"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="AdditionalLastName"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="BirthName"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="NickName"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Initials"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="LastNamePrefix"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="LastNameSecondPrefix"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="NameSupplement"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="IsMarkedForArchiving"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="BusinessPartnerIsBlocked"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="CreatedByUser"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="CreationDate"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="CreationTime"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="LastChangedByUser"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="LastChangeDate"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="LastChangeTime"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="IsBusinessPurposeCompleted"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="AuthorizationGroup"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.cds_zfi_ui_zup_fidoc_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/to_Item" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Composition"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryType/to_Item" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Composition"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.cds_zfi_ui_zup_fidoc_Entities/DocumentUpload" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Path="Delete_mc"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>Delete_mc</PropertyPath>
+                                <PropertyPath>Update_mc</PropertyPath>
+                                <PropertyPath>to_Item_oc</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_Item"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Path="to_Item_oc"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+                <Annotation Term="Capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>Delete_mc</PropertyPath>
+                                <PropertyPath>Update_mc</PropertyPath>
+                                <PropertyPath>to_Item_oc</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>to_Item</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Updatable" Path="Update_mc"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.cds_zfi_ui_zup_fidoc_Entities/DocumentUploadItem" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Path="Delete_mc"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>Delete_mc</PropertyPath>
+                                <PropertyPath>Update_mc</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_header"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+                <Annotation Term="Capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>Delete_mc</PropertyPath>
+                                <PropertyPath>Update_mc</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>to_header</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Updatable" Path="Update_mc"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.cds_zfi_ui_zup_fidoc_Entities/I_BusinessUserBasic" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.cds_zfi_ui_zup_fidoc_Entities/UploadHistory" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="pst_date"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_Item"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.cds_zfi_ui_zup_fidoc_Entities/UploadHistoryItem" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_HEADER"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/account" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/accountingdocumentitem" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/alternativepayee" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/amountindoumentcurrency" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/amountinlocalcurrency" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/assettransactiontype" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/assetvaluedate" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/assignment" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/bankaccountid" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/baselinedate" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/businessarea" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/city" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/companycodecurrency" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/contractnumber" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/contracttype" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/costcenter" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/country" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/cusgroup" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/customer" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/distributionchannel" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/division" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/dongsanpham" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/hotennc1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/hotennc2" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/housebank" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/id_line" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/internalorder" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/invoicefiscalyear" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/invoicereflineitem" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/invoicerefnum" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/itemtext" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/loaihinhsanpham" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/longtext" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/mainassetnumber" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/material" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/materialgroup" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/materialgrouplevel1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/materialgrouplevel2" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/mst" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/name1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/name2" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/overrideglaccount" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/payer" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/paymentblockreason" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/paymentmethod" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/paymentterms" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/postingkey" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/product" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/profitcenter" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/purchasingitem" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/purchasingno" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/quantity" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/ref1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/ref3" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/saleorder" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/saleorderitem" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/salesemployee" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/salesgroup" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/salesoffice" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/segment" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/specialglaccount" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/subassetnumber" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/supplier" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/taxbaseamount" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/taxcode" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/transactioncurrency" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/unit" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/valuedate" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/vatregno" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/accountingdocument" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/companycode" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/currency" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/documentdate" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/documenttype" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/exchangerate" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/filename" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/fiscalyear" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/headerref1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/headertext" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/id_doc" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/ispst" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/postingdate" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/pst_date" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/pst_user" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/referencedoc" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/upd_date" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/upd_user" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Optional"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.cds_zfi_ui_zup_fidoc_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Org.OData.Capabilities.V1.BatchSupport">
+                    <Record Type="Org.OData.Capabilities.V1.BatchSupportType">
+                        <PropertyValue Property="ReferencesAcrossChangeSetsSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__CodeList.CurrencyCodes">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__Currencies"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__CodeList.UnitsOfMeasure">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__UnitsOfMeasure"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__PDF.Features">
+                    <Record>
+                        <PropertyValue Property="DocumentDescriptionReference" String="./$metadata"/>
+                        <PropertyValue Property="DocumentDescriptionCollection" String="SAP__MyDocumentDescriptions"/>
+                        <PropertyValue Property="ArchiveFormat" Bool="true"/>
+                        <PropertyValue Property="CoverPage" Bool="true"/>
+                        <PropertyValue Property="Signature" Bool="true"/>
+                        <PropertyValue Property="FitToPage" Bool="true"/>
+                        <PropertyValue Property="FontName" Bool="true"/>
+                        <PropertyValue Property="FontSize" Bool="true"/>
+                        <PropertyValue Property="Margin" Bool="true"/>
+                        <PropertyValue Property="Border" Bool="true"/>
+                        <PropertyValue Property="Padding" Bool="true"/>
+                        <PropertyValue Property="HeaderFooter" Bool="true"/>
+                        <PropertyValue Property="IANATimezoneFormat" Bool="true"/>
+                        <PropertyValue Property="TextDirectionLayout" Bool="true"/>
+                        <PropertyValue Property="UploadToFileShare" Bool="true"/>
+                        <PropertyValue Property="ResultSizeDefault" Int="20000"/>
+                        <PropertyValue Property="ResultSizeMaximum" Int="20000"/>
+                        <PropertyValue Property="Treeview" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__CodeList.SAP__DocumentDescription">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__MyDocumentDescriptions"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/accountingdocument" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BELNR_D&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/vatregno" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=STCEG&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/product" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MATNR&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/fiscalyear" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GJAHR&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/headertext" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BKTXT&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/costcenter" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KOSTL&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/paymentterms" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=DZTERM&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/division" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=SPART&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/countrycus" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LAND1_GP&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/product" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MATNR&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/taxcode" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BUKRS&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/taxcode" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BUKRS&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/bankaccountid" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=HKTID&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/materialgroup" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MATKL&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/purchasingitem" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=EBELP&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/businessarea" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GSBER&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/profitcenter" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=PRCTR&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/supplier" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LIFNR&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/distributionchannel" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VTWEG&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.I_BusinessUserBasicType/LastNamePrefix" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_PREFIX&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/documenttype" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BLART&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/accountingdocument" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BELNR_D&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/referencedoc" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=XBLNR1&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/alternativepayee" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LIFNR&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/assignment" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=DZUONR&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.I_BusinessUserBasicType/AcademicTitle" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_TITLE1&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.I_BusinessUserBasicType/NameSupplement" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_TITLES&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/material" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MATNR&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/purchasingitem" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=EBELP&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/account" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=HKONT&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.I_BusinessUserBasicType/BusinessPartnerIsBlocked" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BU_XBLCK&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/account" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=HKONT&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/fiscalyear" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GJAHR&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/companycode" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BUKRS&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/purchasingno" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=EBELN&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/materialgroup" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MATKL&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/overrideglaccount" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=HKONT&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/purchasingno" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=EBELN&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/headertext" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BKTXT&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/profitcenter" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=PRCTR&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/vatregno" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=STCEG&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/overrideglaccount" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=HKONT&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/quantity" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MENGE_D&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/postingkey" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BSCHL&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/itemtext" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=SGTXT&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/assignment" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=DZUONR&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/mstcus" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=STCEG&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/businessarea" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GSBER&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/housebank" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=HBKID&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/distributionchannel" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VTWEG&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.I_BusinessUserBasicType/CorrespondenceLanguage" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BU_LANGU_CORR&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.I_BusinessUserBasicType/FormOfAddress" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_TITLE&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/postingkey" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BSCHL&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.I_BusinessUserBasicType/AuthorizationGroup" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BU_AUGRP&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/housebank" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=HBKID&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/alternativepayee" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LIFNR&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/referencedoc" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=XBLNR1&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/paymentterms" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=DZTERM&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/quantity" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MENGE_D&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/internalorder" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AUFNR&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/division" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=SPART&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/bankaccountid" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=HKTID&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/accountingdocumentitem" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BUZEI&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/companycode" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BUKRS&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.I_BusinessUserBasicType/IsMarkedForArchiving" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BU_XDELE&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/documenttype" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BLART&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/supplier" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LIFNR&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/costcenter" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KOSTL&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadType/currency" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=WAERS&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.UploadHistoryItemType/internalorder" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AUFNR&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.I_BusinessUserBasicType/BusinessPartner" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BU_PARTNER&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.DocumentUploadItemType/itemtext" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=SGTXT&amp;origin=B9H_100"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__Currency/CurrencyCode" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.Text" Path="Text"/>
+                <Annotation Term="SAP__common.UnitSpecificScale" Path="DecimalPlaces"/>
+                <Annotation Term="SAP__CodeList.StandardCode" Path="ISOCode"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__UnitOfMeasure/UnitCode" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.Text" Path="Text"/>
+                <Annotation Term="SAP__common.UnitSpecificScale" Path="DecimalPlaces"/>
+                <Annotation Term="SAP__CodeList.StandardCode" Path="ISOCode"/>
+                <Annotation Term="SAP__CodeList.ExternalCode" Path="ExternalCode"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__UnitOfMeasure" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__core.AlternateKeys">
+                    <Collection>
+                        <Record>
+                            <PropertyValue Property="Key">
+                                <Collection>
+                                    <Record>
+                                        <PropertyValue Property="Name" Path="ExternalCode"/>
+                                        <PropertyValue Property="Alias" String="ExternalCode"/>
+                                    </Record>
+                                </Collection>
+                            </PropertyValue>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__DocumentDescription/CreatedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__core.Computed"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__DocumentDescription/CreatedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__core.Computed"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__Format/TextDirectionLayout" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__core.Description" String="Setting the text direction-layout is supported"/>
+                <Annotation Term="SAP__core.LongDescription" String="PDF supports setting the text direction-layout (e.g. left-to-right or right-to-left) in the document description"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__DocumentDescription" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__capabilties.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilties.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilties.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilties.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="Format/Orientation"/>
+                                    <PropertyValue Property="AllowedExpressions" String="Multivalue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="Format/PaperSize"/>
+                                    <PropertyValue Property="AllowedExpressions" String="Multivalue"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__Format/FitToPage/ErrorRecoveryBehavior" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="../../../../SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27ErrorRecoveryBehaviour%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__Format/FontName" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27FontName%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__Format/PaperSize" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27PaperSize%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__PDFHeader/Left" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__PDFHeader/Right" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__PDFHeader/Center" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__PDFFooter/Left" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__PDFFooter/Right" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__PDFFooter/Center" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__TableColumns/Format/Display_Format" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27TableColumnFormat%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__FileShare" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27FileShare%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__Format/Orientation" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27FontName%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_ui_zup_fidoc.SAP__TableColumns/HorizontalAlignment" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HorizontalAlignment%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <atom:link rel="self" href="/sap/opu/odata/sap/ZFI_UI_ZUP_FIDOC_O2/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="/sap/opu/odata/sap/ZFI_UI_ZUP_FIDOC_O2/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

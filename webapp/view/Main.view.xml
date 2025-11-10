@@ -1,0 +1,801 @@
+<mvc:View xmlns:tnt="sap.tnt"
+    controllerName="zfipkzuploadfidoc.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:u="sap.ui.unified"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:sfb="sap.ui.comp.smartfilterbar"
+    xmlns:st="sap.ui.comp.smarttable"
+    xmlns:core="sap.ui.core"
+    xmlns:vm="sap.ui.fl.variants"
+    xmlns:table="sap.ui.table"
+    xmlns:columnmenu="sap.m.table.columnmenu"
+    displayBlock="true">
+
+    <Page id="page"
+        title="{i18n>title}">
+        <content>
+            <IconTabBar id="idIconTabBar"
+                expanded="{device>/isNoPhone}"
+                headerMode="Inline"
+                stretchContentHeight="true">
+                <items>
+                    <IconTabFilter id="uploadTab"
+                        key="upload"
+                        text="{i18n>uploadTabTitle}"
+                        icon="sap-icon://upload"
+                        class="sapUiResponsiveContentPadding">
+
+                        <core:Fragment fragmentName="zfipkzuploadfidoc.controller.fragment.Busy"
+                            type="XML" />
+                        <table:Table id="tableUpload"
+                            sort="onSort"
+                            rowSelectionChange="onSelection"
+                            selectionMode="None"
+                            columnMove="onColumnMove"
+                            ariaLabelledBy="title"
+                            rowMode="Interactive"
+                            rows="{uploadModel>/items}">
+                            <table:extension>
+                                <OverflowToolbar id="OverflowToolbar">
+                                    <Title id="title"
+                                        text="{i18n>uploadStatusTableHeader}" />
+                                    <vm:VariantManagement id="idVariant"
+                                        for="tableUpload" />
+                                    <ToolbarSeparator />
+
+                                    <u:FileUploader id="fileUploader"
+                                        name="myFileUpload"
+                                        width="400px"
+                                        fileType="xls,xlsx,csv"
+                                        sendXHR="true"
+                                        useMultipart="false"
+                                        change="onFileChange"
+                                        class="sapUiTinyMarginEnd" />
+                                    <Button text="{i18n>downloadTemplateButtonText}"
+                                        icon="sap-icon://download-from-cloud"
+                                        press="onDownloadTemplate"
+                                        type="Attention" />
+
+
+                                    <ToolbarSpacer />
+
+                                    <Button id="checkButton"
+                                        text="{i18n>checkButtonText}"
+                                        icon="sap-icon://checklist"
+                                        press="onCheck"
+                                        enabled='false'
+                                        type="Neutral"
+                                        class="sapUiTinyMarginEnd" />
+                                    <Button id="postButton"
+                                        text="{i18n>postButtonText}"
+                                        icon="sap-icon://post"
+                                        press="onPost"
+                                        enabled='false'
+                                        type="Success"
+                                        class="sapUiTinyMarginEnd" />
+
+                                    <ToolbarSeparator />
+
+                                    <Button id="btnSetting"
+                                        icon="sap-icon://action-settings"
+                                        press="openSetting" />
+
+                                    <Button id="btnRefresh"
+                                        icon="sap-icon://refresh"
+                                        press="_refreshTable" />
+
+                                </OverflowToolbar>
+                            </table:extension>
+
+                            <table:dependents>
+                                <columnmenu:Menu id="menu"
+                                    showTableSettingsButton="true"
+                                    tableSettingsPressed="openSetting">
+                                    <columnmenu:items>
+                                        <columnmenu:ActionItem icon="sap-icon://sort"
+                                            label="Sort"
+                                            press="onColumnHeaderItemPress" />
+                                        <columnmenu:ActionItem icon="sap-icon://table-column"
+                                            label="Columns"
+                                            press="onColumnHeaderItemPress" />
+                                    </columnmenu:items>
+                                </columnmenu:Menu>
+                            </table:dependents>
+
+                            <table:noData>
+                                <IllustratedMessage enableVerticalResponsiveness="true" />
+                            </table:noData>
+
+                            <table:columns>
+                                <table:Column id="id_doc"
+                                    width='5rem'
+                                    headerMenu="menu">
+                                    <Label text="ID" />
+                                    <table:template>
+                                        <Text text="{uploadModel>id_doc}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="accountingdocument"
+                                    width='10rem'
+                                    headerMenu="menu"
+                                    visible="{accountingdocument_visible}">
+                                    <Label text="Accounting document" />
+                                    <table:template>
+                                        <Text text="{uploadModel>accountingdocument}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="documentdate"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Document date" />
+                                    <table:template>
+                                        <Text text="{uploadModel>documentdate}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="postingdate"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Posting date" />
+                                    <table:template>
+                                        <Text text="{uploadModel>postingdate}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="documenttype"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Document Type" />
+                                    <table:template>
+                                        <Text text="{uploadModel>documenttype}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="companycode"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Company code" />
+                                    <table:template>
+                                        <Text text="{uploadModel>companycode}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="currency"
+                                    width='10rem'
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Currency" />
+                                    <table:template>
+                                        <Text text="{uploadModel>currency}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="exchangerate"
+                                    width='20rem'
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Exchange Rate" />
+                                    <table:template>
+                                        <Text text="{uploadModel>exchangerate}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="headertext"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Header text" />
+                                    <table:template>
+                                        <Text text="{uploadModel>headertext}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="referencedoc"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Reference Document" />
+                                    <table:template>
+                                        <Text text="{uploadModel>referencedoc}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="headerref1"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Header Refernce 1" />
+                                    <table:template>
+                                        <Text text="{uploadModel>headerref1}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="postingkey"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Posting Key" />
+                                    <table:template>
+                                        <Text text="{uploadModel>postingkey}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="account"
+                                    width='20rem'
+                                    headerMenu="menu">
+                                    <Label text="Account" />
+                                    <table:template>
+                                        <Text text="{uploadModel>account}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="mainassetnumber"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Main Asset Number" />
+                                    <table:template>
+                                        <Text text="{uploadModel>mainassetnumber}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="subassetnumber"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Sub Asset Number" />
+                                    <table:template>
+                                        <Text text="{uploadModel>subassetnumber}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="specialglaccount"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Special GL Account" />
+                                    <table:template>
+                                        <Text text="{uploadModel>specialglaccount}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="assettransactiontype"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Asset Trans Type" />
+                                    <table:template>
+                                        <Text text="{uploadModel>assettransactiontype}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="amountindoumentcurrency"
+                                    width='20rem'
+                                    headerMenu="menu">
+                                    <Label text="Amount in Doc Cur" />
+                                    <table:template>
+                                        <Text text="{uploadModel>amountindoumentcurrency}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="amountinlocalcurrency"
+                                    width='20rem'
+                                    headerMenu="menu">
+                                    <Label text="Amount in Local Cur" />
+                                    <table:template>
+                                        <Text text="{uploadModel>amountinlocalcurrency}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="taxbaseamount"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Tax Base Amount" />
+                                    <table:template>
+                                        <Text text="{uploadModel>taxbaseamount}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="assignment"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Assignment" />
+                                    <table:template>
+                                        <Text text="{uploadModel>assignment}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="costcenter"
+                                    width='20rem'
+                                    headerMenu="menu">
+                                    <Label text="Cost center" />
+                                    <table:template>
+                                        <Text text="{uploadModel>costcenter}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="profitcenter"
+                                    width='20rem'
+                                    headerMenu="menu">
+                                    <Label text="Profit Center" />
+                                    <table:template>
+                                        <Text text="{uploadModel>profitcenter}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="internalorder"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Internal Order" />
+                                    <table:template>
+                                        <Text text="{uploadModel>internalorder}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="assetvaluedate"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Asset Value Date" />
+                                    <table:template>
+                                        <Text text="{uploadModel>assetvaluedate}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="itemtext"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Item Text" />
+                                    <table:template>
+                                        <Text text="{uploadModel>itemtext}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="overrideglaccount"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Override GL Account" />
+                                    <table:template>
+                                        <Text text="{uploadModel>overrideglaccount}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="taxcode"
+                                    width='7rem'
+                                    headerMenu="menu">
+                                    <Label text="Tax Code" />
+                                    <table:template>
+                                        <Text text="{uploadModel>taxcode}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="segment"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Segment" />
+                                    <table:template>
+                                        <Text text="{uploadModel>segment}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="paymentterm"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Payment Term" />
+                                    <table:template>
+                                        <Text text="{uploadModel>paymentterm}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="paymentblock"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Payment Block" />
+                                    <table:template>
+                                        <Text text="{uploadModel>paymentblock}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="paymentmethod"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Payment Method" />
+                                    <table:template>
+                                        <Text text="{uploadModel>paymentmethod}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="baselinedate"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Baseline date" />
+                                    <table:template>
+                                        <Text text="{uploadModel>baselinedate}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="valuedate"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Value Date" />
+                                    <table:template>
+                                        <Text text="{uploadModel>valuedate}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="contractnumber"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Contract Number" />
+                                    <table:template>
+                                        <Text text="{uploadModel>contractnumber}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="contracttype"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Contract Type" />
+                                    <table:template>
+                                        <Text text="{uploadModel>contracttype}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="housebank"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="House Bank No" />
+                                    <table:template>
+                                        <Text text="{uploadModel>housebank}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="bankaccountid"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Bank Account ID" />
+                                    <table:template>
+                                        <Text text="{uploadModel>bankaccountid}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="invoicerefnum"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Invoice Reference No" />
+                                    <table:template>
+                                        <Text text="{uploadModel>invoicerefnum}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="invoicereffiscalyear"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Invoice Reference Fiscal Year" />
+                                    <table:template>
+                                        <Text text="{uploadModel>invoicereffiscalyear}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="invoicereflineitem"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Invoice Reference Line Item" />
+                                    <table:template>
+                                        <Text text="{uploadModel>invoicereflineitem}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="purchasingno"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Purchase Order" />
+                                    <table:template>
+                                        <Text text="{uploadModel>purchasingno}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="purchasingitem"
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Purchase Line Item" />
+                                    <table:template>
+                                        <Text text="{uploadModel>purchasingitem}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="saleorder"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Sale Order" />
+                                    <table:template>
+                                        <Text text="{uploadModel>saleorder}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="saleorderitem"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Sale Order Item" />
+                                    <table:template>
+                                        <Text text="{uploadModel>saleorderitem}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="customer"
+                                    width='10rem'
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Customer COPA" />
+                                    <table:template>
+                                        <Text text="{uploadModel>customer}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="cusgroup"
+                                    visible="false"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Customer Group" />
+                                    <table:template>
+                                        <Text text="{uploadModel>cusgroup}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="division"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Division" />
+                                    <table:template>
+                                        <Text text="{uploadModel>division}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="distributionchannel"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Distribution Channel" />
+                                    <table:template>
+                                        <Text text="{uploadModel>distributionchannel}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="salesoffice"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Sales Office" />
+                                    <table:template>
+                                        <Text text="{uploadModel>salesoffice}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="salesemployee"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Sales Employee" />
+                                    <table:template>
+                                        <Text text="{uploadModel>salesemployee}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="salesgroup"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Sales Group" />
+                                    <table:template>
+                                        <Text text="{uploadModel>salesgroup}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="materialgroup"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Material Group" />
+                                    <table:template>
+                                        <Text text="{uploadModel>materialgroup}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="product"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Product" />
+                                    <table:template>
+                                        <Text text="{uploadModel>product}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="payer"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Payer" />
+                                    <table:template>
+                                        <Text text="{uploadModel>payer}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="alternativepayee"
+                                    width='1rem'
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Alternative Payee" />
+                                    <table:template>
+                                        <Text text="{uploadModel>alternativepayee}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="name1"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Name 1 (Mã vãng lai)" />
+                                    <table:template>
+                                        <Text text="{uploadModel>name1}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="name2"
+                                    visible="false"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Name 2 (Mã vãng lai)" />
+                                    <table:template>
+                                        <Text text="{uploadModel>name2}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="name3"
+                                    visible="false"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Name 3 (Mã vãng lai)" />
+                                    <table:template>
+                                        <Text text="{uploadModel>name3}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="name4"
+                                    visible="false"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Name 4 (Mã vãng lai)" />
+                                    <table:template>
+                                        <Text text="{uploadModel>name4}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="mst"
+                                    visible="false"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="VAT Reg. No. (Mã vãng lai)" />
+                                    <table:template>
+                                        <Text text="{uploadModel>mst}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="city"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="City (Mã vãng lai)" />
+                                    <table:template>
+                                        <Text text="{uploadModel>city}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="country"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Country (Mã vãng lai)" />
+                                    <table:template>
+                                        <Text text="{uploadModel>country}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="ref1"
+                                    width='10rem'
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Reference 1" />
+                                    <table:template>
+                                        <Text text="{uploadModel>ref1}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="ref2"
+                                    width='10rem'
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Reference 2" />
+                                    <table:template>
+                                        <Text text="{uploadModel>ref2}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="ref3"
+                                    width='10rem'
+                                    visible="false"
+                                    headerMenu="menu">
+                                    <Label text="Reference 3" />
+                                    <table:template>
+                                        <Text text="{uploadModel>ref3}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="namecus1"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Name 1 (Individualpayee)" />
+                                    <table:template>
+                                        <Text text="{uploadModel>namecus1}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="namecus2"
+                                    visible="false"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Name 2 (Individualpayee)" />
+                                    <table:template>
+                                        <Text text="{uploadModel>namecus2}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="namecus3"
+                                    visible="false"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Name 3 (Individualpayee)" />
+                                    <table:template>
+                                        <Text text="{uploadModel>namecus3}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="namecus4"
+                                    visible="false"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Name 4 (Individualpayee)" />
+                                    <table:template>
+                                        <Text text="{uploadModel>namecus4}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="mstcus"
+                                    visible="false"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="VAT Reg. No. (Individualpayee)" />
+                                    <table:template>
+                                        <Text text="{uploadModel>mstcus}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="citycus"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="City (Individualpayee)" />
+                                    <table:template>
+                                        <Text text="{uploadModel>citycus}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="countrycus"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Country (Individualpayee)" />
+                                    <table:template>
+                                        <Text text="{uploadModel>countrycus}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="tennhaccxuathoadon"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Tên NCC xuất hoá đơn" />
+                                    <table:template>
+                                        <Text text="{uploadModel>tennhaccxuathoadon}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="masothuenccxuathoadon"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Mã số thuế NCC xuất hoá đơn" />
+                                    <table:template>
+                                        <Text text="{uploadModel>masothuenccxuathoadon}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="diachinccxuathoadon"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Địa chỉ NCC xuất hoá đơn" />
+                                    <table:template>
+                                        <Text text="{uploadModel>diachinccxuathoadon}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="wbselement"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="WBS Element" />
+                                    <table:template>
+                                        <Text text="{uploadModel>wbselement}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="plant"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Plant" />
+                                    <table:template>
+                                        <Text text="{uploadModel>plant}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="salesorganization"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Sales Organization" />
+                                    <table:template>
+                                        <Text text="{uploadModel>salesorganization}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="countrygl"
+                                    width='10rem'
+                                    headerMenu="menu">
+                                    <Label text="Country" />
+                                    <table:template>
+                                        <Text text="{uploadModel>countrygl}" />
+                                    </table:template>
+                                </table:Column>
+                            </table:columns>
+                        </table:Table>
+
+                    </IconTabFilter>
+
+                    <IconTabSeparator />
+
+                    <IconTabFilter id="historyTab"
+                        key="history"
+                        text="{i18n>historyTabTitle}"
+                        icon="sap-icon://history">
+
+                        <sfb:SmartFilterBar id="smartFilterBarHistory"
+                            entitySet="UploadHistory"
+                            persistencyKey="mySmartFilterPKey"
+                            enableBasicSearch="false" />
+
+                        <st:SmartTable id="smartTableHistory"
+                            entitySet="UploadHistory"
+                            initialise="onHistoryTableInit"
+                            smartFilterId="smartFilterBarHistory"
+                            tableType="ResponsiveTable"
+                            showPasteButton="false"
+                            enableExport="true"
+                            useVariantManagement="true"
+                            useTablePersonalisation="true"
+                            header="{i18n>historyTableHeader}"
+                            showRowCount="true" />
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </content>
+    </Page>
+</mvc:View>

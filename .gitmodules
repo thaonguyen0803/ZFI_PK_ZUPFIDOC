@@ -1,0 +1,3 @@
+[submodule "webapp/lib/excelImport"]
+	path = webapp/lib/excelImport
+	url = https://github.com/wusxo24/ui5-excel-import
